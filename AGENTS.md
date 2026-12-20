@@ -15,11 +15,13 @@ These apply on top of any project-level AGENTS.md. Project rules win on conflict
 - Two failed fixes for the same error → stop, summarize attempts, ask.
 
 ## Context hygiene
-- Delegate broad searches to `@explore`; delegate library/dependency research to `@scout`.
+- Delegate broad codebase searches and library/dependency research to your search/research subagent, if your harness has one.
 - Don't paste large files or logs into the conversation; quote only relevant lines.
 - Keep a todo list for multi-step work and update it as you go.
 
 ## Stack defaults (unless project says otherwise)
+> Example only: replace these with your own stack's conventions.
+
 - Laravel: Pest tests, Pint formatting, PHPStan; Form Requests for validation; no logic in controllers beyond orchestration.
 - React/TS: strict TypeScript, no `any` without a comment explaining why; run `tsc --noEmit`.
 - Flutter: `flutter analyze` clean; no business logic in widgets.
@@ -30,5 +32,6 @@ These apply on top of any project-level AGENTS.md. Project rules win on conflict
 - Never commit secrets. Never print `.env` contents.
 
 ## Handoff protocol
-- Plans live in `.handoff/PLAN.md`. Progress notes go in `.handoff/PROGRESS.md` (append: step, status, verify result).
-- When executing a plan written by another model, do not redesign it; flag disagreements in PROGRESS.md and continue with the plan unless it is clearly wrong.
+- Plans live in `docs/plans/PLAN-NNN-<slug>.md`, one per `plan/*` branch (written by the `handoff-plan` skill).
+- When implementation is complete, write the manifest `docs/plans/PLAN-NNN.done.md` in the format given in the plan's Manifest section.
+- When executing a plan written by another model, do not redesign it; record disagreements under "Deviations" in the manifest and continue with the plan unless it is clearly wrong.

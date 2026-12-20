@@ -1,6 +1,6 @@
 ---
 name: handoff-verify
-description: Review work an external worker agent produced against its handoff plan — check the diff for scope creep, silent deviations, and missing acceptance criteria, then approve, request fixes, or reject. Use this whenever the user says "check the plan", "verify", "review what the worker did", "the worker is done", "kontrol et", or comes back after running a plan in OpenCode or any other separate agent. Also use it when the user asks to merge or push a branch named plan/*, since that branch should never merge unverified.
+description: Review work an external worker agent produced against its handoff plan — check the diff for scope creep, silent deviations, and missing acceptance criteria, then approve, request fixes, or reject. Use this whenever the user says "check the plan", "verify", "review what the worker did", "the worker is done", "check it", or comes back after running a plan in OpenCode or any other separate agent. Also use it when the user asks to merge or push a branch named plan/*, since that branch should never merge unverified.
 ---
 
 # Handoff Verify
